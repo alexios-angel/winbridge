@@ -1,0 +1,47 @@
+[project]
+name = "winbridge"
+version = "0.1.0"
+description = "Use Windows from Python in WSL: paths, scripts, the clipboard, robocopy and Chrome"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["wsl", "windows", "interop", "clipboard", "robocopy", "wslpath"]
+
+[project.scripts]
+winbridge = "winbridge.__main__:start"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.17", "ty>=0.0.1"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+markers = [
+    "wsl: needs the wslpath command",
+    "windows: runs Windows programs, from WSL or on Windows itself",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.ty.analysis]
+allowed-unresolved-imports = [
+    "PIL.**",
+    "pywintypes",
+    "win32clipboard",
+    "win32service",
+    "_clipboard_windows",
+]
+
+[tool.ty.terminal]
+error-on-warning = true
